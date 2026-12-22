@@ -1,0 +1,50 @@
+Bounded mutation evidence
+=========================
+
+Lifecycle safe profile
+----------------------
+Exploration: reachable-state fixpoint under the stated finite bounds
+Actors: 3
+Reached states: 13,608
+Enumerated transitions: 42,252
+Maximum shortest-path depth: 21
+State invariants: 10
+Transition frame conditions: 2
+Violation: none in the exhausted finite reachable graph
+
+Deliberately faulty lifecycle profiles
+-------------------------------------
+1. CLONE_MINTS_SECOND_ENTITLEMENT
+   Detected invariant: single-execution-entitlement
+   Counterexample trace: clone
+
+2. STALE_PREPARED_AUTHORIZATION_ACCEPTED
+   Detected invariant: attempt-actor-is-current-owner
+   Counterexample trace: prepare -> transfer-A -> reserve-prepared
+
+3. UNKNOWN_REOPENS_WITHOUT_FINAL_NON_EXECUTION
+   Detected invariant: at-most-one-possible-effect
+   Counterexample trace: prepare -> reserve-prepared -> claim -> unknown -> unsafe-reopen -> prepare -> reserve-prepared -> claim
+
+4. TRANSFER_REWRITES_HISTORICAL_ACTOR
+   Detected invariant: historical-attribution-append-only
+   Counterexample trace: prepare -> reserve-prepared -> claim -> no-effect-final -> transfer-A
+
+Exact-attempt attribution safe profile
+--------------------------------------
+Exploration: reachable-state fixpoint under the stated finite bounds
+Attempt slots: 2
+Reached states: 313
+Enumerated transitions: 500
+Maximum shortest-path depth: 9
+Violation: none in the exhausted finite reachable graph
+
+Actor-set-preserving faulty profile
+-----------------------------------
+Mutation: TRANSFER_SWAPS_PRIOR_ATTEMPT_ACTORS
+Detected invariant: attempt-attribution-stable
+Counterexample trace: reserve-0 -> claim-0 -> no-effect-final -> transfer-A -> reserve-1 -> claim-1 -> no-effect-final -> transfer-P
+
+The final Windows/Linux exact-head CI artifacts are the authority for these
+numbers. The source checkers enumerate until the BFS queue is empty; there is no
+arbitrary depth cutoff in the safe profiles.

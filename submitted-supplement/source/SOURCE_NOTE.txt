@@ -1,0 +1,14 @@
+Anonymous source snapshot for AAMAS 2027 Submission 1817.
+
+The files are copied from the exact revision evaluated by the paper's
+final Windows/Linux CI. For double-blind review, the Java package prefix
+alone is mechanically replaced with "anonymous.poe". Class names,
+method bodies, tests, constants, and control flow are otherwise
+unchanged. This is an inspectable source snapshot, not a standalone
+build: the full private runtime contains additional dependencies not
+included here.
+
+Included source covers the domain-neutral managed-occurrence core,
+report compatibility scope, artifact adapter and Presence entry point,
+both finite reachable-state checkers, claim-specific runtime tests, and
+the evidence map.

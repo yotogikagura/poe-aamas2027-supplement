@@ -1,0 +1,22 @@
+{
+  "schema": "kizuna.poe.evidence.v1",
+  "headRequired": true,
+  "evidence": [
+    {"id": "stale-head", "invariant": "single-head-lineage", "tests": ["CanonicalLineageTests", "EffectAuthorizationManagerTests"]},
+    {"id": "duplicate-action-id", "invariant": "action-attribution", "tests": ["EffectAuthorizationManagerTests", "CanonicalTransitionGrowthGuardTests"]},
+    {"id": "journal-crash-boundaries", "invariant": "effect-serialization", "tests": ["CrossProcessFileActionJournalTests", "CanonicalRecordedOutcomeRecoveryTests"]},
+    {"id": "model-swap-continuity", "invariant": "capability-independence", "tests": ["KizunaEngineCapabilityBindingProvenanceTests"]},
+    {"id": "inference-causal-provenance", "invariant": "actual-inference-execution-provenance", "tests": ["KizunaEngineCausalInferenceProvenanceTests", "InferenceTraceDurabilityTests"]},
+    {"id": "inference-fallback-structure", "invariant": "bounded-inference-audit", "tests": ["BoundLLMCapabilityFallbackTests", "InferenceRouterTests"]},
+    {"id": "capability-reentry-provenance", "invariant": "trusted-capability-reentry", "tests": ["KizunaEngineCapabilityReentryTests"]},
+    {"id": "segmented-retention-order", "invariant": "bounded-segmented-audit-order", "tests": ["FileInferenceTraceStoreBoundsTests", "InferenceTraceDurabilityTests"]},
+    {"id": "evidence-verifier-integrity", "invariant": "current-run-evidence-integrity", "tests": ["PoeEvidenceManifestTests"]},
+    {"id": "memory-pruning-preserves-hq", "invariant": "m-versus-hq-semantics", "tests": ["CanonicalMemoryLifecycleTests"]},
+    {"id": "clone-fork-independence", "invariant": "clone-fork-ancestry", "tests": ["LineageLifecycleTests"]},
+    {"id": "historical-attribution-frame", "invariant": "historical-attribution-append-only-across-lifecycle", "tests": ["PoeLifecycleModelCheckerTests", "PoeAttemptAttributionModelCheckerTests", "ManagedArtifactAdapterTests"]},
+    {"id": "lifecycle-coupling-fault-injection", "invariant": "clone-transfer-unknown-coupling-is-necessary", "tests": ["PoeLifecycleModelCheckerTests"]},
+    {"id": "second-managed-effect-domain", "invariant": "managed-occurrence-core-is-not-report-only", "tests": ["ManagedArtifactAdapterTests", "PoeArtifactPresenceIntegrationTests"]},
+    {"id": "attempt-ledger-attribution", "invariant": "attempt-id-to-actor-binding-is-append-only", "tests": ["PoeAttemptAttributionModelCheckerTests"]},
+    {"id": "artifact-presence-admission", "invariant": "artifact-effect-evidence-crosses-observer-filter-before-admission", "tests": ["PoeArtifactPresenceIntegrationTests"]}
+  ]
+}

@@ -1,0 +1,47 @@
+AI-assisted technology disclosure
+=================================
+
+Tool and version information
+----------------------------
+OpenAI ChatGPT was used during research, implementation hardening, manuscript
+editing, and submission preparation. The retained adversarial-review and
+submission-hardening session on 2026-10-01--02 used GPT-5.6 Sol. Earlier work
+also used OpenAI ChatGPT and coding assistance, but the exact model/version for
+every earlier interaction was not retained. No missing version or prompt has
+been reconstructed or guessed.
+
+How the tool was used
+---------------------
+The AI-assisted interactions included:
+- adversarial self-review of novelty, correctness, validation, comparison
+  boundaries, and submission readiness;
+- assistance locating and comparing relevant prior work;
+- suggestions for strengthening the finite lifecycle model, including mutation
+  tests and later exhaustive reachable-state exploration under stated bounds;
+- code/test scaffolding for the review-hardened checkers, domain-neutral
+  managed-occurrence core, second typed managed-effect adapter, and
+  observer-relative artifact evidence path;
+- inspection of CI output and organization of claim-to-evidence mappings;
+- LaTeX formatting, language editing, bibliography checks, anonymity checks,
+  PDF rendering/preflight, and packaging checks.
+
+Retained prompts
+----------------
+The interaction was an extended multi-turn conversation. Exact retained user
+prompts that materially triggered methodological or validation changes are
+included in RETAINED_AI_PROMPTS_2026-10-01_02.txt together with a short English
+context note. Terse continuation prompts are included when they directly
+triggered a substantive hardening step. The complete earlier research history
+is not reproduced. For sessions where exact prompts or exact model versions
+were not retained, this disclosure states that limitation rather than
+reconstructing them.
+
+Human verification and responsibility
+-------------------------------------
+The author remains responsible for the research claims, design choices,
+citations, code, experiments, and manuscript. AI suggestions were not treated
+as evidence. Claims added during hardening were tied to executed finite-model
+checks, Java tests, cross-platform CI artifacts, or measured storage output.
+Citations and comparison claims were checked against the cited sources. The
+final PDF and source were rebuilt and visually/preflight checked. No AI system
+is listed as an author or co-author.

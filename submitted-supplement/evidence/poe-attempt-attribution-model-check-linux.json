@@ -1,0 +1,8 @@
+{
+  "schema": "kizuna.poe.attempt-attribution-model-check.v2",
+  "exploration": "reachable-fixpoint",
+  "max_depth": 9,
+  "attempt_slots": 2,
+  "safe": {"states": 313, "transitions": 500, "exhausted": true, "violation": null},
+  "mutant": {"name": "TRANSFER_SWAPS_PRIOR_ATTEMPT_ACTORS", "invariant": "attempt-attribution-stable", "trace": ["reserve-0", "claim-0", "no-effect-final", "transfer-A", "reserve-1", "claim-1", "no-effect-final", "transfer-P"]}
+}

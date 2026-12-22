@@ -1,0 +1,84 @@
+Claim-to-evidence matrix
+========================
+
+1. Historical attribution is not rewritten by lifecycle changes.
+   Abstract boundary:
+     immutable origin + append-only historical attempt attribution.
+   Concrete boundary:
+     canonical control history and immutable commitment origin.
+   Evidence:
+     lifecycle checker origin/frame invariants;
+     TRANSFER_REWRITES_HISTORICAL_ACTOR mutant;
+     two-slot exact-attempt checker retaining attempt-id -> actor bindings;
+     actor-set-preserving TRANSFER_SWAPS_PRIOR_ATTEMPT_ACTORS mutant;
+     artifact-domain transfer test preserving earlier CLAIM actor/origin.
+
+2. A live managed occurrence has one current obligation owner.
+   Abstract boundary:
+     owner + ownership generation.
+   Concrete boundary:
+     durable commitment owner/generation and accepted disposition.
+   Evidence:
+     report-domain Clone rejection/Transfer execution;
+     artifact-domain Clone rejection/Transfer execution;
+     artifact Fork assignment to exactly one child.
+
+3. Actor replacement does not mint a fresh execution entitlement.
+   Abstract boundary:
+     one free entitlement, consumed by reserve/claim.
+   Concrete boundary:
+     reserve/claim checks owner, generation, admission revision, managed scope,
+     and exact intent digest before provider I/O.
+   Evidence:
+     CLONE_MINTS_SECOND_ENTITLEMENT mutant;
+     STALE_PREPARED_AUTHORIZATION_ACCEPTED mutant;
+     provider call counts remain zero for non-owners.
+
+4. Ambiguous external execution remains fenced.
+   Abstract boundary:
+     CLAIMED/UNKNOWN retains consumed-attempt state.
+   Concrete boundary:
+     durable UNKNOWN reconstructed before effect admission.
+   Evidence:
+     UNKNOWN_REOPENS_WITHOUT_FINAL_NON_EXECUTION mutant;
+     report send-then-response-loss + restart test;
+     artifact publication ambiguous-result + lifecycle fence test.
+
+5. Final non-execution may reopen the same occurrence only under the declared
+   provider contract.
+   Abstract boundary:
+     NoEffectFinal retires the consumed attempt.
+   Concrete boundary:
+     adapter accepts only explicit FINAL_NON_EXECUTION for the exact attempt.
+   Evidence:
+     artifact certified-non-execution followed by Transfer and one later
+     successful publication.
+
+6. The managed-occurrence machinery is not report-only.
+   Core:
+     domain-neutral managed-occurrence scope plus owner/generation, exact intent
+     reservation, one-use claim, UNKNOWN, Clone/Transfer/Fork, origin retention.
+   Concrete domains:
+     structured report delivery;
+     immutable artifact publication.
+   Evidence:
+     artifact adapter does not traverse the report-specific SPEAK constraint path.
+
+7. Artifact publication crosses the observer-relative Presence boundary.
+   Concrete boundary:
+     typed artifact observation -> access-filtered authorized view -> Presence ->
+     preparation -> exact-intent admission.
+   Evidence:
+     PoeArtifactPresenceIntegrationTests denies an unauthorized observer without
+     exposing private metadata and completes one admitted publication.
+
+8. Regression compatibility is separate from claim-specific evidence.
+   Cross-platform Java 21 full suite at one exact head:
+     Windows: 1,006 tests; 0 failures; 0 errors; 6 skips.
+     Linux:   1,006 tests; 0 failures; 0 errors; 2 skips.
+   Skip accounting:
+     Both platforms intentionally skip the opt-in real-LLM and storage-growth
+     profiles in the ordinary full suite. Windows additionally skips four
+     Linux-only filesystem/garbage-collection capability checks.
+   Both platforms pass all 16 mapped evidence entries. The full-suite count is
+   not treated as a proof of the lifecycle claims.

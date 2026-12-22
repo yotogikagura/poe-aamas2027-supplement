@@ -1,0 +1,15 @@
+{
+  "schema": "kizuna.poe.lifecycle-model-check.v2",
+  "exploration": "reachable-fixpoint",
+  "max_depth": 21,
+  "actors": 3,
+  "state_invariants": 10,
+  "frame_conditions": 2,
+  "safe": {"states": 13608, "transitions": 42252, "exhausted": true, "violation": null},
+  "mutants": [
+    {"name": "CLONE_MINTS_SECOND_ENTITLEMENT", "states_before_violation": 5, "transitions_before_violation": 5, "invariant": "single-execution-entitlement", "trace": ["clone"]},
+    {"name": "STALE_PREPARED_AUTHORIZATION_ACCEPTED", "states_before_violation": 96, "transitions_before_violation": 137, "invariant": "attempt-actor-is-current-owner", "trace": ["prepare", "transfer-A", "reserve-prepared"]},
+    {"name": "UNKNOWN_REOPENS_WITHOUT_FINAL_NON_EXECUTION", "states_before_violation": 3367, "transitions_before_violation": 9400, "invariant": "at-most-one-possible-effect", "trace": ["prepare", "reserve-prepared", "claim", "unknown", "unsafe-reopen", "prepare", "reserve-prepared", "claim"]},
+    {"name": "TRANSFER_REWRITES_HISTORICAL_ACTOR", "states_before_violation": 796, "transitions_before_violation": 1912, "invariant": "historical-attribution-append-only", "trace": ["prepare", "reserve-prepared", "claim", "no-effect-final", "transfer-A"]}
+  ]
+}

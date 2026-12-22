@@ -1,0 +1,33 @@
+Exact-head storage/restart measurements
+=======================================
+
+Fixture controls
+----------------
+Exact-head Linux CI; maintenance enabled; recall entries M=32; one managed
+obligation; one Clone child; two Fork children. Parent action history varied
+over 100, 1,000, 10,000.
+
+History      Final retained S (B)    Cumulative app writes W (B)
+100          105,083                 592,881
+1,000        547,500                 5,438,427
+10,000       4,095,036               55,259,485
+
+Measured branch increments at all three points:
+Clone: +4,135 retained bytes / +8,425 application-written bytes
+Fork:  +7,143 retained bytes / +12,091 application-written bytes
+
+At history 10,000:
+modeled live peak:       8,835,240 bytes
+modeled temporary peak:  3,156,704 bytes
+cold-restart read:        4,065,841 bytes
+hydrated records:         20,230
+sampled heap:             59,349,312 bytes
+cold-restart elapsed:     1.404 s
+
+Interpretation limits
+---------------------
+These are three measurements, not an asymptotic O(1) proof. W is instrumented
+application bytes, not physical device writes. The peak values are modeled or
+sampled as stated, not device I/O or peak RSS. The experiment supports only the
+narrow observation that fixed-size Clone/Fork materialization in these runs did
+not copy an O(|parent history|) ancestral prefix.

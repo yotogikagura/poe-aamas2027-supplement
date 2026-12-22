@@ -1,0 +1,218 @@
+{
+  "schema": "kizuna.poe.evidence-result.v1",
+  "sha": "ANONYMIZED_EXACT_HEAD",
+  "evidence": [
+    {
+      "evidenceId": "artifact-presence-admission",
+      "invariant": "artifact-effect-evidence-crosses-observer-filter-before-admission",
+      "referencedTests": [
+        {
+          "name": "PoeArtifactPresenceIntegrationTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "attempt-ledger-attribution",
+      "invariant": "attempt-id-to-actor-binding-is-append-only",
+      "referencedTests": [
+        {
+          "name": "PoeAttemptAttributionModelCheckerTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "capability-reentry-provenance",
+      "invariant": "trusted-capability-reentry",
+      "referencedTests": [
+        {
+          "name": "KizunaEngineCapabilityReentryTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "clone-fork-independence",
+      "invariant": "clone-fork-ancestry",
+      "referencedTests": [
+        {
+          "name": "LineageLifecycleTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "duplicate-action-id",
+      "invariant": "action-attribution",
+      "referencedTests": [
+        {
+          "name": "CanonicalTransitionGrowthGuardTests",
+          "status": "PASS"
+        },
+        {
+          "name": "EffectAuthorizationManagerTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "evidence-verifier-integrity",
+      "invariant": "current-run-evidence-integrity",
+      "referencedTests": [
+        {
+          "name": "PoeEvidenceManifestTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "historical-attribution-frame",
+      "invariant": "historical-attribution-append-only-across-lifecycle",
+      "referencedTests": [
+        {
+          "name": "ManagedArtifactAdapterTests",
+          "status": "PASS"
+        },
+        {
+          "name": "PoeAttemptAttributionModelCheckerTests",
+          "status": "PASS"
+        },
+        {
+          "name": "PoeLifecycleModelCheckerTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "inference-causal-provenance",
+      "invariant": "actual-inference-execution-provenance",
+      "referencedTests": [
+        {
+          "name": "InferenceTraceDurabilityTests",
+          "status": "PASS"
+        },
+        {
+          "name": "KizunaEngineCausalInferenceProvenanceTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "inference-fallback-structure",
+      "invariant": "bounded-inference-audit",
+      "referencedTests": [
+        {
+          "name": "BoundLLMCapabilityFallbackTests",
+          "status": "PASS"
+        },
+        {
+          "name": "InferenceRouterTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "journal-crash-boundaries",
+      "invariant": "effect-serialization",
+      "referencedTests": [
+        {
+          "name": "CanonicalRecordedOutcomeRecoveryTests",
+          "status": "PASS"
+        },
+        {
+          "name": "CrossProcessFileActionJournalTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "lifecycle-coupling-fault-injection",
+      "invariant": "clone-transfer-unknown-coupling-is-necessary",
+      "referencedTests": [
+        {
+          "name": "PoeLifecycleModelCheckerTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "memory-pruning-preserves-hq",
+      "invariant": "m-versus-hq-semantics",
+      "referencedTests": [
+        {
+          "name": "CanonicalMemoryLifecycleTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "model-swap-continuity",
+      "invariant": "capability-independence",
+      "referencedTests": [
+        {
+          "name": "KizunaEngineCapabilityBindingProvenanceTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "second-managed-effect-domain",
+      "invariant": "managed-occurrence-core-is-not-report-only",
+      "referencedTests": [
+        {
+          "name": "ManagedArtifactAdapterTests",
+          "status": "PASS"
+        },
+        {
+          "name": "PoeArtifactPresenceIntegrationTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "segmented-retention-order",
+      "invariant": "bounded-segmented-audit-order",
+      "referencedTests": [
+        {
+          "name": "FileInferenceTraceStoreBoundsTests",
+          "status": "PASS"
+        },
+        {
+          "name": "InferenceTraceDurabilityTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "evidenceId": "stale-head",
+      "invariant": "single-head-lineage",
+      "referencedTests": [
+        {
+          "name": "CanonicalLineageTests",
+          "status": "PASS"
+        },
+        {
+          "name": "EffectAuthorizationManagerTests",
+          "status": "PASS"
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}

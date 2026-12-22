@@ -1,0 +1,57 @@
+Retained AI prompts relevant to methodological hardening
+========================================================
+
+The prompts below are copied from the retained multi-turn ChatGPT interaction.
+Because many prompts are short continuations, each is paired with a concise
+context note describing the task immediately under discussion. The context
+notes are descriptive and are not reconstructed quotations.
+
+1. Prompt: 「やれ」
+   Context: proceed with the proposed external-prior-art adversarial review of
+   the manuscript's novelty boundary.
+
+2. Prompt: 「じゃ、なおして」
+   Context: apply the prior-art review results to the manuscript.
+
+3. Prompt: 「じゃあ殴って鍛えよう」
+   Context: conduct an adversarial review focused on the strongest plausible
+   rejection arguments.
+
+4. Prompt:
+   「直せるところ全部直せばいいし実装が足りないなら実装すればいい
+   やってくれ」
+   Context: fix all correctable review findings and add implementation evidence
+   where the existing implementation was insufficient.
+
+5. Prompt: 「あ、ネット復活したのでCI使えると思う」
+   Context: return validation to the established Windows/Linux CI path after
+   network connectivity recovered.
+
+6. Prompt: 「まあいいや、やって」
+   Context: proceed with the review-hardening implementation and CI validation.
+
+7. Prompt: 「じゃあ復旧だね、どんどんいこう」
+   Context: continue after CI connectivity and runner execution were confirmed.
+
+8. Prompt: 「やってくれ」
+   Context: run the next full adversarial review after the first hardening pass.
+
+9. Prompt: 「たのむ」
+   Context: implement the remaining correctable findings: domain-neutral
+   managed-occurrence core, per-attempt attribution checking, artifact Presence
+   admission, exact-head storage rerun, and anonymous source supplement.
+
+10. Prompt:
+    「本当にこれでいいのか一度ちゃんと全体レビューして、よければ提出にしようか」
+    Context: perform a complete submission-readiness review before deciding to
+    submit.
+
+11. Prompt: 「おけ、ではやろう」
+    Context: begin the final adversarial review of the completed manuscript.
+
+12. Prompt: 「やってくれ」
+    Context: remove arbitrary depth cutoffs by exploring the finite bounded
+    checkers to reachable-state fixpoint and apply the last manuscript fixes.
+
+No prompts from earlier sessions are invented here. Where exact earlier prompt
+records are unavailable, the disclosure file explicitly says so.
